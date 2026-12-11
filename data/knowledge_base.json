@@ -1,0 +1,62 @@
+[
+  {
+    "id": "doc-01",
+    "title": "Grading Scale and Pass Criteria",
+    "category": "Academics",
+    "content": "A minimum final score of 50 out of 100 is required to pass a course. Letter grades map as follows: A+ (90-100), A (80-89), B (70-79), C (60-69), D (50-59), and F (below 50, Needs Support). Final scores combine assignments, attendance participation, midterm results, and the final exam."
+  },
+  {
+    "id": "doc-02",
+    "title": "Attendance Policy and Minimum Requirements",
+    "category": "Policies",
+    "content": "Students are expected to maintain at least 75% class attendance across the semester. Falling below 75% attendance triggers an academic warning and reduces eligibility for bonus participation points. Consistent attendance strongly correlates with higher final exam scores because key problem-solving walkthroughs happen live in class."
+  },
+  {
+    "id": "doc-03",
+    "title": "Exam Preparation and Active Recall",
+    "category": "Study Skills",
+    "content": "Passive re-reading is one of the least effective study methods. Instead, use active recall (self-testing with flashcards or practice problems without looking at notes) and spaced repetition across multiple days. Aim for 2 to 4 focused study hours per day rather than last-minute cramming."
+  },
+  {
+    "id": "doc-04",
+    "title": "Assignment Deadlines and Coursework Weight",
+    "category": "Academics",
+    "content": "Completing at least 85% to 100% of weekly assignments builds steady mastery before finals. Late submissions within 48 hours incur a 10% penalty unless a documented extension is approved beforehand. Missing multiple assignments is one of the strongest early warning signals for needing academic support."
+  },
+  {
+    "id": "doc-05",
+    "title": "Time Management and Pomodoro Technique",
+    "category": "Study Skills",
+    "content": "Break study sessions into 25-minute focused blocks followed by a 5-minute break (the Pomodoro Technique). After four blocks, take a longer 15-to-30-minute break. Planning weekly study blocks on Sunday evening helps balance coursework, projects, and rest."
+  },
+  {
+    "id": "doc-06",
+    "title": "Sleep and Cognitive Performance",
+    "category": "Wellness",
+    "content": "Memory consolidation happens during deep and REM sleep. Students who sleep 7 to 8 hours per night consistently outperform peers who sleep under 5.5 hours, even when study hours are equal. Avoid all-nighters before exams, as sleep deprivation impairs working memory and problem solving."
+  },
+  {
+    "id": "doc-07",
+    "title": "Office Hours and Academic Support",
+    "category": "Support",
+    "content": "Teaching assistants and faculty hold weekly office hours for concept clarification, project feedback, and exam review. Students whose predicted score falls below 60 or whose status is 'Needs Support' are encouraged to book a 15-minute check-in early in the week and bring specific questions."
+  },
+  {
+    "id": "doc-08",
+    "title": "How the Score Predictor Works",
+    "category": "Tools",
+    "content": "The StudyBuddy Score Predictor uses a trained scikit-learn regression model to estimate your final exam score from five habits: daily study hours, attendance percentage, previous score, assignments completed, and nightly sleep hours. Use it to run 'what-if' scenarios and see which habit change improves your predicted grade most."
+  },
+  {
+    "id": "doc-09",
+    "title": "Machine Learning & FastAPI Project Guidelines",
+    "category": "Technical",
+    "content": "Capstone AI/ML applications should separate routing, Pydantic schemas, business services, and SQLite persistence. Always expose a /health endpoint, interactive OpenAPI docs at /docs, automated pytest coverage for core endpoints, and clear source citations for RAG responses."
+  },
+  {
+    "id": "doc-10",
+    "title": "Effective Group Study Guidelines",
+    "category": "Study Skills",
+    "content": "Keep study groups small (3 to 4 students) and set a clear agenda before meeting. Assign each member one topic to teach the others, because explaining a concept aloud quickly reveals gaps in understanding. End each session by solving two timed practice problems individually and comparing solutions."
+  }
+]

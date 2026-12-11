@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyBuddy AI — Student Help RAG &amp; Score Predictor</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">SB</div>
+        <div>
+          <h1>StudyBuddy AI</h1>
+          <p class="subtitle">Student-Help RAG Chatbot &amp; Exam Score Predictor</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="health-pill" class="health-pill loading" title="Backend status">
+          <span class="dot"></span>
+          <span id="health-text">Checking API...</span>
+        </div>
+        <a href="/docs" target="_blank" rel="noopener" class="btn-outline">API Docs (/docs)</a>
+      </div>
+    </header>
+
+    <main class="workspace-grid">
+      <!-- Left: Chat Section -->
+      <section class="card chat-panel" aria-label="RAG Student Help Chat">
+        <div class="card-header">
+          <div>
+            <h2>Academic Help Chat (RAG)</h2>
+            <p class="card-desc">Ask about policies, study techniques, grading, or wellness. Answers include retrieved sources.</p>
+          </div>
+          <span class="badge">POST /chat</span>
+        </div>
+
+        <div class="quick-prompts" aria-label="Sample questions">
+          <button type="button" class="chip" data-prompt="What is the minimum attendance policy?">Attendance policy</button>
+          <button type="button" class="chip" data-prompt="How should I prepare for exams effectively?">Exam prep tips</button>
+          <button type="button" class="chip" data-prompt="What is the grading scale and pass score?">Grading scale</button>
+          <button type="button" class="chip" data-prompt="How does sleep affect exam performance?">Sleep &amp; focus</button>
+        </div>
+
+        <div id="chat-messages" class="chat-messages" aria-live="polite">
+          <div class="message-row assistant">
+            <div class="bubble">
+              <div class="bubble-text">
+                Hi! I'm <strong>StudyBuddy AI</strong>. Ask me any question about course policies, study strategies, grading, or how to use the score predictor.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="chat-error" class="error-banner hidden" role="alert"></div>
+
+        <form id="chat-form" class="chat-form" novalidate>
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="Ask a student question (e.g., How many hours should I study?)..."
+            maxlength="2000"
+            autocomplete="off"
+            required
+          />
+          <button id="chat-submit" type="submit" class="btn-primary">Send</button>
+        </form>
+      </section>
+
+      <!-- Right: Predictor + History -->
+      <div class="side-stack">
+        <section class="card predictor-panel" aria-label="ML Score Predictor">
+          <div class="card-header">
+            <div>
+              <h2>Exam Score Predictor (ML)</h2>
+              <p class="card-desc">Predict expected final score using your study habits.</p>
+            </div>
+            <span class="badge">POST /predict</span>
+          </div>
+
+          <form id="predict-form" class="predict-form" novalidate>
+            <div class="form-grid">
+              <label>
+                <span>Study Hours / Day (0–16)</span>
+                <input id="study_hours" type="number" step="0.5" min="0" max="16" value="3.5" required />
+              </label>
+              <label>
+                <span>Attendance % (0–100)</span>
+                <input id="attendance_pct" type="number" step="1" min="0" max="100" value="88" required />
+              </label>
+              <label>
+                <span>Previous Score (0–100)</span>
+                <input id="previous_score" type="number" step="1" min="0" max="100" value="76" required />
+              </label>
+              <label>
+                <span>Assignments % (0–100)</span>
+                <input id="assignments_completed" type="number" step="1" min="0" max="100" value="90" required />
+              </label>
+              <label class="full-width">
+                <span>Sleep Hours / Night (3–12)</span>
+                <input id="sleep_hours" type="number" step="0.5" min="3" max="12" value="7.5" required />
+              </label>
+            </div>
+
+            <div id="predict-error" class="error-banner hidden" role="alert"></div>
+
+            <button id="predict-submit" type="submit" class="btn-primary full-btn">
+              Predict Final Score
+            </button>
+          </form>
+
+          <div id="predict-loading" class="loading-inline hidden">
+            <span class="spinner"></span> Running ML model...
+          </div>
+
+          <div id="predict-result" class="predict-result hidden" aria-live="polite">
+            <div class="score-row">
+              <div>
+                <div class="score-label">Predicted Final Score</div>
+                <div id="res-score" class="score-value">--</div>
+              </div>
+              <div class="score-badges">
+                <span id="res-grade" class="grade-badge">--</span>
+                <span id="res-status" class="status-badge">--</span>
+              </div>
+            </div>
+            <p id="res-rec" class="recommendation"></p>
+          </div>
+        </section>
+
+        <section class="card history-panel" aria-label="Saved SQLite History">
+          <div class="card-header">
+            <div>
+              <h2>Saved History (SQLite)</h2>
+              <p class="card-desc">Persists across server restarts.</p>
+            </div>
+            <div class="history-controls">
+              <button id="refresh-history" type="button" class="btn-small">Refresh</button>
+              <button id="clear-history" type="button" class="btn-small danger">Clear</button>
+            </div>
+          </div>
+
+          <div class="filter-tabs" role="tablist">
+            <button type="button" class="tab active" data-kind="all">All</button>
+            <button type="button" class="tab" data-kind="chat">Chats</button>
+            <button type="button" class="tab" data-kind="predict">Predictions</button>
+          </div>
+
+          <div id="history-error" class="error-banner hidden" role="alert"></div>
+          <div id="history-list" class="history-list">
+            <p class="muted">Loading history...</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
